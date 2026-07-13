@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Wallpaper Prompt Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📱 US Wallpaper Prompt Generator</h1>
+            <p class="subtitle">Generate ready-to-use image prompts for iPhone wallpapers</p>
+        </header>
+
+        <!-- Category Section -->
+        <section class="section">
+            <label class="section-label">Category / หมวดหมู่</label>
+            <p class="section-desc">เลือกหมวดหมู่ก่อนสุ่ม</p>
+            <div class="category-grid" id="categoryGrid">
+                <button class="cat-btn active" data-category="all">🌎 ทั้งหมด</button>
+                <button class="cat-btn" data-category="nature">🌄 Nature & Landscapes</button>
+                <button class="cat-btn" data-category="space">🌌 Space & Galaxy</button>
+                <button class="cat-btn" data-category="abstract">🎨 Abstract & Geometric</button>
+                <button class="cat-btn" data-category="city">🌃 City & Architecture</button>
+                <button class="cat-btn" data-category="ocean">🌊 Ocean & Beach</button>
+                <button class="cat-btn" data-category="floral">🌸 Floral & Botanical</button>
+                <button class="cat-btn" data-category="animals">🐾 Animals & Wildlife</button>
+                <button class="cat-btn" data-category="dark">⬛ Dark & AMOLED</button>
+                <button class="cat-btn" data-category="aesthetic">✨ Aesthetic & Pastel</button>
+                <button class="cat-btn" data-category="fantasy">🔮 Fantasy & Surreal</button>
+                <button class="cat-btn" data-category="cars">🚗 Cars & Vehicles</button>
+                <button class="cat-btn" data-category="gaming">🎮 Gaming & Anime</button>
+                <button class="cat-btn" data-category="minimalist">💎 Minimalist & Clean</button>
+                <button class="cat-btn" data-category="sunset">🌅 Sunset & Sunrise</button>
+                <button class="cat-btn" data-category="gradient">💫 Gradient & Color</button>
+                <button class="cat-btn" data-category="seasonal">❄️ Seasonal & Holiday</button>
+                <button class="cat-btn" data-category="food">☕ Food & Drinks</button>
+                <button class="cat-btn" data-category="sports">🏈 Sports & Fitness</button>
+                <button class="cat-btn" data-category="movies">🎬 Movies & Superheroes</button>
+                <button class="cat-btn" data-category="music">🎵 Music & Audio</button>
+                <button class="cat-btn" data-category="motivation">📝 Motivational & Quotes</button>
+                <button class="cat-btn" data-category="macro">🔬 Macro & Texture</button>
+                <button class="cat-btn" data-category="retro">🕹️ Retro & Y2K Nostalgia</button>
+                <button class="cat-btn" data-category="darkacademia">📚 Dark Academia</button>
+                <button class="cat-btn" data-category="cottagecore">🌿 Cottagecore & Cozy</button>
+                <button class="cat-btn" data-category="technology">💻 Technology & Sci-Fi</button>
+                <button class="cat-btn" data-category="travel">✈️ Travel & Adventure</button>
+                <button class="cat-btn" data-category="art">🎭 Art & Illustration</button>
+            </div>
+        </section>
+
+        <!-- Keyword Library Section -->
+        <section class="section">
+            <label class="section-label">Keyword Library</label>
+            <p class="section-desc">เลือกจากคลังคีย์เวิร์ด</p>
+            <select id="keywordSelect" class="select-input">
+                <option value="">-- เลือก Keyword --</option>
+            </select>
+        </section>
+
+        <!-- Style Section -->
+        <section class="section">
+            <label class="section-label">Style / สไตล์ภาพ</label>
+            <p class="section-desc">เลือกสไตล์ภาพ</p>
+            <div class="style-grid" id="styleGrid">
+                <button class="style-btn active" data-style="realistic">📷 Realistic</button>
+                <button class="style-btn" data-style="dark-moody">🌑 Dark & Moody</button>
+                <button class="style-btn" data-style="cinematic">🎬 Cinematic</button>
+                <button class="style-btn" data-style="fine-art">🖼️ Fine Art</button>
+                <button class="style-btn" data-style="ethereal">✨ Ethereal</button>
+                <button class="style-btn" data-style="aerial">🛩️ Aerial</button>
+                <button class="style-btn" data-style="long-exposure">💫 Long Exposure</button>
+                <button class="style-btn" data-style="analog-film">📼 Analog Film</button>
+                <button class="style-btn" data-style="minimalist">◻️ Minimalist</button>
+                <button class="style-btn" data-style="black-white">⬛ Black & White</button>
+                <button class="style-btn" data-style="golden-hour">🌅 Golden Hour</button>
+                <button class="style-btn" data-style="astrophotography">🌌 Astrophotography</button>
+                <button class="style-btn" data-style="infrared">🔴 Infrared</button>
+                <button class="style-btn" data-style="watercolor">🎨 Watercolor</button>
+                <button class="style-btn" data-style="oil-painting">🖌️ Oil Painting</button>
+                <button class="style-btn" data-style="surreal">🌀 Surreal</button>
+                <button class="style-btn" data-style="3d-render">🧊 3D Render</button>
+                <button class="style-btn" data-style="neon">💡 Neon Glow</button>
+                <button class="style-btn" data-style="retro-vintage">📻 Retro Vintage</button>
+                <button class="style-btn" data-style="dreamy">☁️ Dreamy Soft</button>
+            </div>
+        </section>
+
+        <!-- Image Count Section -->
+        <section class="section">
+            <label class="section-label">Image Count</label>
+            <p class="section-desc">จำนวนภาพ (Count)</p>
+            <div class="count-grid" id="countGrid">
+                <button class="count-btn" data-count="5">5</button>
+                <button class="count-btn active" data-count="10">10</button>
+                <button class="count-btn" data-count="15">15</button>
+                <button class="count-btn" data-count="20">20</button>
+                <button class="count-btn" data-count="30">30</button>
+                <button class="count-btn" data-count="custom">Custom</button>
+            </div>
+            <div class="custom-count-wrap" id="customCountWrap" style="display:none;">
+                <input type="number" id="customCountInput" class="text-input" min="1" max="100" placeholder="ใส่จำนวน...">
+            </div>
+        </section>
+
+        <!-- Custom Keyword Section -->
+        <section class="section">
+            <label class="section-label">Custom Keyword (Optional)</label>
+            <p class="section-desc">พิมพ์ Keyword เองตามต้องการ</p>
+            <input type="text" id="customKeyword" class="text-input" placeholder="เช่น dramatic lighting, bokeh, 8K resolution...">
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="section actions">
+            <button class="btn btn-generate" id="btnGenerate">🎲 สร้าง Prompt</button>
+            <button class="btn btn-copy" id="btnCopy">📋 คัดลอก</button>
+        </section>
+
+        <!-- Output Section -->
+        <section class="section output-section">
+            <label class="section-label">Generated Prompt — พร้อมคัดลอก</label>
+            <div class="output-box" id="outputBox">
+                <p class="placeholder-text">ข้อความจะแสดงที่นี่...</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">✅ คัดลอกข้อความเรียบร้อยแล้ว!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
