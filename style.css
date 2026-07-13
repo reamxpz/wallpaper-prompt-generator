@@ -213,6 +213,70 @@ body {
     color: var(--text-primary);
 }
 
+/* ===== Keyword Row ===== */
+.keyword-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.keyword-row .select-input {
+    flex: 1;
+}
+
+.btn-random {
+    background: linear-gradient(135deg, #e17055, #d63031);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+    box-shadow: 0 3px 12px rgba(214, 48, 49, 0.3);
+}
+
+.btn-random:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(214, 48, 49, 0.45);
+}
+
+.btn-random:active {
+    transform: translateY(0);
+}
+
+.random-result {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: rgba(108, 92, 231, 0.1);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.random-result.show {
+    display: block;
+}
+
+.random-result .random-label {
+    color: var(--secondary);
+    font-size: 0.78rem;
+    font-weight: 400;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.random-result .random-keyword {
+    font-size: 1.05rem;
+    color: #fff;
+}
+
 /* ===== Text Input ===== */
 .text-input {
     width: 100%;

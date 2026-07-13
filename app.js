@@ -209,6 +209,8 @@ const customCountInput = document.getElementById('customCountInput');
 const customKeyword = document.getElementById('customKeyword');
 const btnGenerate = document.getElementById('btnGenerate');
 const btnCopy = document.getElementById('btnCopy');
+const btnRandomKeyword = document.getElementById('btnRandomKeyword');
+const randomResult = document.getElementById('randomResult');
 const outputBox = document.getElementById('outputBox');
 const toast = document.getElementById('toast');
 
@@ -247,6 +249,38 @@ function updateKeywordDropdown() {
         option.textContent = kw;
         keywordSelect.appendChild(option);
     });
+}
+
+// ===== RANDOM KEYWORD =====
+btnRandomKeyword.addEventListener('click', randomizeKeyword);
+
+function randomizeKeyword() {
+    let pool = [];
+    if (selectedCategory === 'all') {
+        Object.values(keywordDB).forEach(arr => {
+            pool = pool.concat(arr);
+        });
+    } else {
+        pool = keywordDB[selectedCategory] ? [...keywordDB[selectedCategory]] : [];
+    }
+
+    if (pool.length === 0) return;
+
+    // Pick random keyword
+    const randomIndex = Math.floor(Math.random() * pool.length);
+    const keyword = pool[randomIndex];
+
+    // Set dropdown to this keyword
+    keywordSelect.value = keyword;
+
+    // Show random result display
+    randomResult.innerHTML = `<span class="random-label">🎲 สุ่มได้:</span><span class="random-keyword">${keyword}</span>`;
+    randomResult.classList.add('show');
+
+    // Add a little animation
+    randomResult.style.animation = 'none';
+    randomResult.offsetHeight; // trigger reflow
+    randomResult.style.animation = 'fadeIn 0.3s ease';
 }
 
 // ===== STYLE SELECTION =====

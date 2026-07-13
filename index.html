@@ -53,10 +53,14 @@
         <!-- Keyword Library Section -->
         <section class="section">
             <label class="section-label">Keyword Library</label>
-            <p class="section-desc">เลือกจากคลังคีย์เวิร์ด</p>
-            <select id="keywordSelect" class="select-input">
-                <option value="">-- เลือก Keyword --</option>
-            </select>
+            <p class="section-desc">เลือกจากคลังคีย์เวิร์ด หรือกดสุ่มอัตโนมัติ</p>
+            <div class="keyword-row">
+                <select id="keywordSelect" class="select-input">
+                    <option value="">-- เลือก Keyword --</option>
+                </select>
+                <button class="btn btn-random" id="btnRandomKeyword">🎲 สุ่ม</button>
+            </div>
+            <div class="random-result" id="randomResult"></div>
         </section>
 
         <!-- Style Section -->
