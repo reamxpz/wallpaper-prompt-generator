@@ -260,10 +260,6 @@ body {
     animation: fadeIn 0.3s ease;
 }
 
-.random-result.show {
-    display: block;
-}
-
 .random-result .random-label {
     color: var(--secondary);
     font-size: 0.78rem;

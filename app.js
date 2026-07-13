@@ -199,20 +199,23 @@ let selectedCategory = 'all';
 let selectedStyle = 'realistic';
 let selectedCount = 10;
 
+// ===== INIT ON DOM READY =====
+document.addEventListener('DOMContentLoaded', function() {
+
 // ===== DOM ELEMENTS =====
-const categoryGrid = document.getElementById('categoryGrid');
-const keywordSelect = document.getElementById('keywordSelect');
-const styleGrid = document.getElementById('styleGrid');
-const countGrid = document.getElementById('countGrid');
-const customCountWrap = document.getElementById('customCountWrap');
-const customCountInput = document.getElementById('customCountInput');
-const customKeyword = document.getElementById('customKeyword');
-const btnGenerate = document.getElementById('btnGenerate');
-const btnCopy = document.getElementById('btnCopy');
-const btnRandomKeyword = document.getElementById('btnRandomKeyword');
-const randomResult = document.getElementById('randomResult');
-const outputBox = document.getElementById('outputBox');
-const toast = document.getElementById('toast');
+var categoryGrid = document.getElementById('categoryGrid');
+var keywordSelect = document.getElementById('keywordSelect');
+var styleGrid = document.getElementById('styleGrid');
+var countGrid = document.getElementById('countGrid');
+var customCountWrap = document.getElementById('customCountWrap');
+var customCountInput = document.getElementById('customCountInput');
+var customKeyword = document.getElementById('customKeyword');
+var btnGenerate = document.getElementById('btnGenerate');
+var btnCopy = document.getElementById('btnCopy');
+var btnRandomKeyword = document.getElementById('btnRandomKeyword');
+var randomResult = document.getElementById('randomResult');
+var outputBox = document.getElementById('outputBox');
+var toast = document.getElementById('toast');
 
 // ===== CATEGORY SELECTION =====
 categoryGrid.addEventListener('click', (e) => {
@@ -270,17 +273,12 @@ function randomizeKeyword() {
     const randomIndex = Math.floor(Math.random() * pool.length);
     const keyword = pool[randomIndex];
 
-    // Set dropdown to this keyword
+    // Set dropdown to this keyword (if it exists in dropdown)
     keywordSelect.value = keyword;
 
     // Show random result display
-    randomResult.innerHTML = `<span class="random-label">🎲 สุ่มได้:</span><span class="random-keyword">${keyword}</span>`;
-    randomResult.classList.add('show');
-
-    // Add a little animation
-    randomResult.style.animation = 'none';
-    randomResult.offsetHeight; // trigger reflow
-    randomResult.style.animation = 'fadeIn 0.3s ease';
+    randomResult.innerHTML = '<span class="random-label">สุ่มได้:</span><span class="random-keyword">' + keyword + '</span>';
+    randomResult.style.display = 'block';
 }
 
 // ===== STYLE SELECTION =====
@@ -482,3 +480,5 @@ function shuffleArray(array) {
 
 // ===== INITIALIZATION =====
 updateKeywordDropdown();
+
+}); // END DOMContentLoaded
